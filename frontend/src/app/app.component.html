@@ -1,0 +1,108 @@
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content below * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * Delete the template below * * * * * * * * * -->
+<!-- * * * * * * * to get started with your project! * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+
+
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * The content above * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * is only a placeholder * * * * * * * * * * * -->
+<!-- * * * * * * * * * * and can be replaced.  * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * End of Placeholder  * * * * * * * * * * * * -->
+<!-- * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * -->
+
+
+
+<div class="container-fluid py-4 px-4">
+  <!-- Top Header -->
+  <header class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-dark">
+    <div>
+      <h2 class="fw-bold mb-0 text-white tracking-wide">
+        TASK TRACKER
+      </h2>
+      <p class="text-secondary small mb-0 font-monospace">SYSTEM_STATUS: ONLINE</p>
+    </div>
+    <span class="badge badge-cyber px-3 py-2 font-monospace">
+      <i class="bi bi-broadcast me-1"></i> CONNECTED
+    </span>
+  </header>
+
+  <div class="row g-4">
+    
+    <!-- Left Column: Add Task Input -->
+    <div class="col-12 col-lg-4">
+      <div class="card cyber-card p-3 shadow-sm">
+        <h6 class="text-uppercase font-monospace text-neon-pink mb-3 small fw-bold">
+          New Entry
+        </h6>
+        <div class="input-group">
+          <input 
+            type="text" 
+            class="form-control cyber-input" 
+            placeholder="Initialize new task..."
+            [(ngModel)]="newTaskTitle"
+            (keyup.enter)="addTask()" 
+          />
+          <button class="btn btn-cyber-cyan" type="button" (click)="addTask()">
+            ADD
+          </button>
+        </div>
+      </div>
+    </div>
+
+<!-- Right Column: Task List Stream -->
+    <div class="col-12 col-lg-8">
+      <div class="card cyber-card p-3 shadow-sm">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h6 class="text-uppercase font-monospace text-neon-cyan mb-0 small fw-bold">
+            Task Stream
+          </h6>
+          <span class="badge bg-dark border border-secondary font-monospace small">
+            COUNT: {{ tasks.length }}
+          </span>
+        </div>
+
+
+
+<!-- Modern Angular Loop -->
+    @for (task of tasks; track task.id) {
+      <div class="d-flex justify-content-between align-items-center p-2 mb-2 rounded bg-black border border-dark"
+           style="cursor: pointer; transition: opacity 0.2s ease;"
+           [style.opacity]="task.isCompleted ? '0.6' : '1'"
+           (click)="toggleTask(task)"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge font-monospace" [class.bg-success]="task.isCompleted" [class.bg-secondary]="!task.isCompleted">
+            {{ task.isCompleted ? 'DONE' : 'PENDING' }}
+          </span>
+          <span class="text-white font-monospace"
+                [class.text-decoration-line-through]="task.isCompleted"
+                [class.text-secondary]="task.isCompleted"
+          >{{ task.title }}</span>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-secondary small font-monospace">ID: #{{ task.id }}</span>
+          <button
+              type="button"
+              class="btn btn-sm btn-outline-danger border-0 p-1 lh-1"
+              (click) = "deleteTask(task, $event)"
+              title="Delete task"
+              >
+            <i class="bi bi-trash3"></i>    
+          </button>
+        </div>
+      </div>
+    } 
+    @empty{
+          <p class="text-secondary small font-monospace mb-0">No active tasks in database queue.</p>
+    }
+        </div>
+      </div>
+
+<router-outlet />

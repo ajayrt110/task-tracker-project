@@ -1,0 +1,78 @@
+/* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+:root {
+  --cyber-bg: #0a0b10;          /* Deep pitch dark */
+  --cyber-card: #12141f;        /* Card surface */
+  --cyber-border: #1e2238;      /* Subtle border */
+  --neon-cyan: #00f0ff;         /* Primary neon blue */
+  --neon-pink: #ff568e;         /* Accent neon pink */
+  --cyber-text: #e2e8f0;
+}
+
+body {
+  background-color: var(--cyber-bg) !important;
+  color: var(--cyber-text) !important;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  margin: 0;
+}
+
+/* Cyber card & subtle glow */
+.cyber-card {
+  background-color: var(--cyber-card) !important;
+  border: 1px solid var(--cyber-border) !important;
+  border-radius: 8px;
+}
+
+/* Neon Cyan Button */
+.btn-cyber-cyan {
+  background-color: transparent !important;
+  color: var(--neon-cyan) !important;
+  border: 1px solid var(--neon-cyan) !important;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.25);
+  transition: all 0.4s ease;
+}
+
+.btn-cyber-cyan:hover {
+  background-color: var(--neon-cyan) !important;
+  color: #000 !important;
+  box-shadow: 0 0 16px rgba(0, 240, 255, 0.6);
+}
+
+/* Custom dark input to match cyber theme */
+.cyber-input {
+  background-color: #0d0e17 !important;
+  border: 1px solid var(--cyber-border) !important;
+  color: #fff !important;
+  font-family: var(--bs-font-monospace) !important;
+}
+
+.cyber-input:focus {
+  border-color: var(--neon-cyan) !important;
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.3) !important;
+}
+
+/* Text glow utilities */
+.text-neon-cyan {
+  color: var(--neon-cyan) !important;
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+}
+
+.text-neon-pink {
+  color: var(--neon-pink) !important;
+  text-shadow: 0 0 8px rgba(255, 0, 85, 0.4);
+}
+
+.badge-cyber {
+  border: 1px solid var(--neon-cyan);
+  color: var(--neon-cyan);
+  background: rgba(0, 240, 255, 0.08);
+}
+
+
+.cyber-input::placeholder {
+  color: rgb(108,117,125) !important; /* muted cool gray */
+  opacity: 1 !important;
+}
